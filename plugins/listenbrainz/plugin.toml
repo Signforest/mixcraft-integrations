@@ -1,0 +1,18 @@
+api = 1
+id = "listenbrainz"
+name = "ListenBrainz scrobbling"
+version = "0.1.0"
+licence = "MIT OR Apache-2.0"
+homepage = "https://listenbrainz.org"
+summary = "Sends the tracks you play to your ListenBrainz profile."
+terms_file = "TERMS.md"
+
+[[provides]]
+kind = "scrobbler"
+id = "listenbrainz"
+label = "ListenBrainz"
+module = "listenbrainz.wasm"
+
+[requests]
+network = ["api.listenbrainz.org"]
+settings = ["token"]
