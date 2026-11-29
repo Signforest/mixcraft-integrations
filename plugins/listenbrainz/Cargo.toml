@@ -1,0 +1,26 @@
+# The ListenBrainz scrobbler plug-in (kind `scrobbler`, `docs/plugins.md` in the app repository):
+# a Rust cdylib for wasm32-unknown-unknown without WASI.
+#
+#   cargo build --release --target wasm32-unknown-unknown
+#   cp target/wasm32-unknown-unknown/release/listenbrainz.wasm .
+[package]
+name = "listenbrainz"
+version = "0.1.0"
+edition = "2024"
+license = "MIT OR Apache-2.0"
+publish = false
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+serde_json = { version = "1", default-features = false, features = ["alloc"] }
+
+[profile.release]
+opt-level = "s"
+lto = true
+codegen-units = 1
+panic = "abort"
+strip = true
+
+[workspace]
